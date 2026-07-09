@@ -130,15 +130,18 @@ export default function NoticeForm({
             Category
           </label>
 
-          <input
-            type="text"
-            name="category"
-            value={form.category}
-            onChange={handleChange}
-            placeholder="Category"
-            className={inputClasses}
-            required
-          />
+          <select
+  name="category"
+  value={form.category}
+  onChange={handleChange}
+  className={inputClasses}
+  required
+>
+  <option value="">Select Category</option>
+  <option value="Exam">Exam</option>
+  <option value="Event">Event</option>
+  <option value="General">General</option>
+        </select>
         </div>
 
         <div>
@@ -154,9 +157,8 @@ export default function NoticeForm({
             required
           >
             <option value="">Select Priority</option>
-            <option>Low</option>
-            <option>Medium</option>
-            <option>High</option>
+            <option value="Normal">Normal</option>
+            <option value="Urgent">Urgent</option>
           </select>
         </div>
 

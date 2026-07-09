@@ -59,6 +59,15 @@ async function updateNotice(id, req, res) {
       image,
     } = req.body;
 
+    const date = new Date(publishDate);
+
+if (isNaN(date.getTime())) {
+  return res.status(400).json({
+    success: false,
+    message: "Invalid publish date.",
+  });
+}
+
     const notice = await prisma.notice.update({
       where: {
         id: Number(id),

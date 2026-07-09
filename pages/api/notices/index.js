@@ -18,9 +18,14 @@ export default async function handler(req, res) {
 async function getNotices(req, res) {
   try {
     const notices = await prisma.notice.findMany({
-      orderBy: {
-        createdAt: "desc",
-      },
+      orderBy: [
+        {
+          priority: "desc",
+        },
+        {
+          createdAt: "desc",
+        },
+      ],
     });
 
     res.status(200).json({
@@ -49,6 +54,17 @@ async function createNotice(req, res) {
       image,
     } = req.body;
 
+    // Server-side date validation
+    const date = new Date(publishDate);
+
+    if (isNaN(date.getTime())) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid publish date.",
+      });
+    }
+
+    // Required field validation
     if (!title || !body || !category || !priority || !publishDate) {
       return res.status(400).json({
         success: false,
@@ -62,7 +78,7 @@ async function createNotice(req, res) {
         body,
         category,
         priority,
-        publishDate: new Date(publishDate),
+        publishDate: date,
         image,
       },
     });
