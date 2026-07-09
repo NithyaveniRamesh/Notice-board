@@ -1,40 +1,277 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# 📌 Notice Board Application
 
-## Getting Started
+A full-stack Notice Board application built using **Next.js**, **Prisma ORM**, and **TiDB Cloud** that allows users to create, view, edit, and delete notices through a clean and responsive interface.
 
-First, run the development server:
+## 🚀 Live Demo
+
+**Live Application:**  
+https://notice-board-gamma-opal.vercel.app/
+
+**GitHub Repository:**  
+https://github.com/NithyaveniRamesh/Notice-board
+
+---
+
+# 📖 Project Overview
+
+This application provides a simple notice management system where users can publish announcements with categories, priorities, publication dates, and optional images.
+
+The project demonstrates:
+
+- Full-stack web development
+- REST API development
+- Database integration using Prisma ORM
+- Cloud-hosted MySQL database with TiDB Cloud
+- Responsive UI using Tailwind CSS
+- CRUD operations
+
+---
+
+# ✨ Features
+
+- ✅ Create new notices
+- ✅ View all notices
+- ✅ Edit existing notices
+- ✅ Delete notices
+- ✅ Category selection
+- ✅ Priority selection (Normal / Urgent)
+- ✅ Publish date selection
+- ✅ Optional image URL support
+- ✅ Responsive design
+- ✅ Server-side validation
+- ✅ Persistent cloud database
+
+---
+
+# 🛠 Tech Stack
+
+### Frontend
+
+- Next.js
+- React
+- Tailwind CSS
+
+### Backend
+
+- Next.js API Routes
+- Prisma ORM
+
+### Database
+
+- TiDB Cloud (MySQL Compatible)
+
+### Deployment
+
+- Vercel
+
+---
+
+# 📂 Project Structure
+
+```
+notice-board/
+│
+├── components/
+│   ├── NoticeForm.js
+│   └── NoticeList.js
+│
+├── lib/
+│   └── prisma.js
+│
+├── pages/
+│   ├── api/
+│   │   └── notices/
+│   │       ├── index.js
+│   │       └── [id].js
+│   │
+│   └── index.js
+│
+├── prisma/
+│   └── schema.prisma
+│
+└── README.md
+```
+
+---
+
+# ⚙ Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/NithyaveniRamesh/Notice-board.git
+```
+
+Move into the project
+
+```bash
+cd Notice-board
+```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Create a `.env` file
+
+```env
+DATABASE_URL="your_tidb_connection_string"
+```
+
+Generate Prisma Client
+
+```bash
+npx prisma generate
+```
+
+Push schema to database
+
+```bash
+npx prisma db push
+```
+
+Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+---
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+# 🗄 Database Schema
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```prisma
+model Notice {
+  id          Int      @id @default(autoincrement())
+  title       String
+  body        String
+  category    String
+  priority    String
+  publishDate DateTime
+  image       String?
+  createdAt   DateTime @default(now())
+}
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+# 📡 API Endpoints
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+## Get all notices
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+GET /api/notices
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Create notice
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+```
+POST /api/notices
+```
+
+---
+
+## Get single notice
+
+```
+GET /api/notices/:id
+```
+
+---
+
+## Update notice
+
+```
+PUT /api/notices/:id
+```
+
+---
+
+## Delete notice
+
+```
+DELETE /api/notices/:id
+```
+
+---
+
+# 📷 Application Features
+
+- Create notices with title, body, category, priority, publish date, and image.
+- Edit existing notices.
+- Delete notices.
+- Responsive interface.
+- Validation for required fields.
+- Cloud-hosted persistent database.
+
+---
+
+# 🌐 Deployment
+
+The application is deployed on **Vercel**.
+
+Live URL:
+
+https://notice-board-gamma-opal.vercel.app/
+
+---
+
+# 🔒 Environment Variables
+
+Create a `.env` file with:
+
+```env
+DATABASE_URL="your_tidb_connection_string"
+```
+
+---
+
+# 🧪 Testing
+
+The application has been tested for:
+
+- Create Notice
+- Read Notices
+- Update Notice
+- Delete Notice
+- Form Validation
+- Responsive Layout
+- Database Persistence
+- Image URL Rendering
+
+---
+
+# 🚀 Future Improvements
+
+Given additional development time, the following enhancements could be implemented:
+
+- Search and filtering functionality
+- Pagination for large datasets
+- Authentication and user roles
+- Rich text editor for notice content
+- Image upload instead of image URLs
+- Email notifications
+- Toast notifications
+- Notice expiration scheduling
+
+---
+
+# 👩‍💻 Author
+
+**Nithyaveni Ramesh**
+
+---
+
+## 📄 License
+
+This project was developed as part of a personal project.
