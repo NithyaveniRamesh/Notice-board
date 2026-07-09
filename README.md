@@ -251,6 +251,20 @@ The application has been tested for:
 
 ---
 
+## AI Usage
+
+AI tools (ChatGPT and Claude) were used to assist with:
+
+- Planning the project structure
+- Understanding Prisma and TiDB configuration
+- Improving the user interface
+- Debugging errors during development
+- Refining the project documentation
+
+All application logic, testing, integration, debugging, and final verification were reviewed and completed by me.
+
+---
+
 # 🚀 Future Improvements
 
 Given additional development time, the following enhancements could be implemented:
